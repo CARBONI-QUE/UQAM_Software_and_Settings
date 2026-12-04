@@ -20,7 +20,7 @@ structProject = set_TAB_project(projectPath);
 
 % yearsIn = 2024:2026;
 yearsIn = 2026;
-siteID = 'UQAM_3'; 
+siteID = 'UQAM_2'; 
 dataType = 'Met';
 %vars_list = {'MET_WaterCond_Avg', 'MET_WaterLevel_Avg', ...
  %            'MET_WaterORP_Avg', 'MET_WaterpH_Avg', ...
