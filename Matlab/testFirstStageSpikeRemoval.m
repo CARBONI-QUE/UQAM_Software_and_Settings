@@ -18,9 +18,9 @@ clear;
 projectPath = '/Users/rosie/Documents/Micromet/Projects/Carbonique/UQAM_Software_and_Settings/';
 structProject = set_TAB_project(projectPath);
 
-yearsIn = 2024:2026;
-% yearIn = 2025;
-siteID = 'UQAM_1'; 
+% yearsIn = 2024:2026;
+yearsIn = 2026;
+siteID = 'UQAM_3'; 
 dataType = 'Met';
 %vars_list = {'MET_WaterCond_Avg', 'MET_WaterLevel_Avg', ...
  %            'MET_WaterORP_Avg', 'MET_WaterpH_Avg', ...
@@ -99,7 +99,8 @@ clc;
                           % 'TS_2_4_1';...
                           % 'TW_1_1_1'};
 
-vars_list_variableName = {'D_SNOW'};
+vars_list_variableName = {'WTD_1_1_1'};
+% vars_list_variableName = {'D_SNOW'};
 
 % for k = 1:length(vars_list_inputFileName)
 for k = 1:length(vars_list_variableName)
@@ -158,7 +159,7 @@ for k = 1:length(vars_list_variableName)
 
         linkaxes(ax,'x')
 
-        sgtitle([num2str(yearIn) ' ' mainTraceName],'Interpreter','none');
+        sgtitle([num2str(yearIn) ' ' siteID ' ' mainTraceName],'Interpreter','none');
 
         % move to next variable?
         disp("ready for next variable?")

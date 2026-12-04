@@ -10,14 +10,14 @@ structProject = set_TAB_project(projectPath);
 % siteID = 'MCGILL_1';  % Lac Saint-Pierre restored marsh (2025-present)
 % siteID = 'UQAM_1';      % Lac Saint-Pierre disturbed marsh (2024-present)
 % siteID = 'UQAM_2';    % Lac-à-la-Tortue natural open bog (2025-present)
-% siteID = 'UQAM_3';    % Lac-à-la-Tortue natural treed bog (2025-present)
-siteID = 'UQAM_4';    % Saint-Rémi disturbed forested peatland (2026-present; no flux data in 2025 and very little met data)
+siteID = 'UQAM_3';    % Lac-à-la-Tortue natural treed bog (2025-present)
+% siteID = 'UQAM_4';    % Saint-Rémi disturbed forested peatland (2026-present; no flux data in 2025 and very little met data)
 % siteID = 'UQAM_5';    % Baie Saint François natural marsh (2026-present) - data begins 6 August 2026
 
 %% clean data
 
 clc;
-yearsIn = 2026;
+yearsIn = 2025:2026;
 fr_automated_cleaning(yearsIn,siteID,[1 2]);
 
 % 1 = first stage
@@ -356,7 +356,10 @@ plot(tv_dt,co2_new,'x')
 
 
 %% check WTD for UQAM sites (2 September 2026)
+% Notes: (1) no WTD at UQAM1
+%        (2) all other sites, data begins in 2026
 
+siteID = 'UQAM_3';
 yearsIn = 2026;
 
 count = 1;
@@ -367,22 +370,25 @@ for yearIn = yearsIn
 
     % load data
     filePath = fullfile(biomet_path(yearIn,siteID,'Met'));
+    WTD_raw = read_bor(fullfile(filePath,'Lvl_psi_Avg'));   % also OLD!
+
     % WTD = read_bor(fullfile(filePath,'L_WATER_Avg'));   % OLD input variable
-    WTD_raw = read_bor(fullfile(filePath,'Lvl_m_Avg'));
+    % WTD_raw = read_bor(fullfile(filePath,'Lvl_m_Avg'));   % also OLD!
     if yearIn ~=2025
         WTD = read_bor(fullfile(filePath,'Clean/WTD_1_1_1'));
     end
 
     % plot
     figure(100)
+    clf
     % subplot(2,1,count);
-    plot(tv_dt,WTD_raw,'x','MarkerSize',10)
+    plot(tv_dt,WTD_raw,'x','MarkerSize',8)
     hold on
     if yearIn ~=2025
-        plot(tv_dt,WTD,'o','MarkerSize',10)
+        plot(tv_dt,WTD,'o','MarkerSize',8)
     end
     grid on
-    legend('raw','first stage')
+    legend('raw (pressure sensor)','first stage')
     title(num2str(yearIn))
 
     count = count + 1;
