@@ -18,7 +18,10 @@ structProject.path          = fullfile(projectPath);
 structProject.databasePath  = fullfile(structProject.path,'Database');
 structProject.sitesPath     = fullfile(structProject.path,'Sites');
 structProject.matlabPath    = fullfile(structProject.path,'Matlab');
-structProject.hfPath        = structProject.sitesPath; % location of the siteID/HighFrequencyData folder
+structProject.hfPath        = structProject.sitesPath;          % location of the siteID/HighFrequencyData folder
+structProject.EPAPIpath     = 'Y:\EddyPro_API';                 % path to API software
+structProject.EPAPI_output  = 'Y:\eddyProAPIOutputs';           % path to API output
+structProject.EP_output     = 'Y:\eddyPro_Output';              % path to EP output
 
 %===========================
 siteID = 'UQAM_1';
